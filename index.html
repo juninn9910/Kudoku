@@ -657,7 +657,7 @@ function paginate(puzzles, L) {
 /* ---------------- 화면 ---------------- */
 const STORE_KEY = 'hangul-word-sudoku:v1';
 const BASE_TITLE = document.title;
-const GUIDE_TEXT = '빈칸에 한 글자씩 쓰세요. 가로줄과 세로줄에 단어의 글자를 빠짐없이 넣으세요. 같은 글자가 두 번 나오면 각 줄에도 두 번 써요.';
+const GUIDE_TEXT = '가로줄과 세로줄을 확인하며 단어의 빠진 글자를 채워요.';
 const $ = (id) => document.getElementById(id);
 const els = {
   input: $('words'), summary: $('summary'), alert: $('alert'), generate: $('generate'),
