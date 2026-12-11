@@ -61,6 +61,18 @@ textarea:focus{border-color:var(--green-dark);box-shadow:0 0 0 3px rgba(122,168,
 .seg small{font-size:11.5px;font-weight:500;color:var(--ink-soft);margin-top:3px}
 .seg input:checked + span{background:var(--tint-strong);border-color:var(--green-dark);color:var(--green-deep)}
 .seg input:focus-visible + span{outline:3px solid rgba(60,115,48,.45);outline-offset:2px}
+.help-after{margin:6px 0 0;font-size:12.5px}
+.pages-want{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-weight:700;font-size:15px}
+.pages-want input{width:92px;padding:8px 10px;font:inherit;font-size:20px;font-weight:900;text-align:center;color:var(--green-deep);background:#fff;border:1.5px solid var(--line-strong);border-radius:12px;outline:none}
+.pages-want input::placeholder{font-size:16px;font-weight:700;color:#a3ab98}
+.pages-want input:focus{border-color:var(--green-dark);box-shadow:0 0 0 3px rgba(122,168,102,.25)}
+.pages-result{font-size:13px;font-weight:500;color:var(--ink-soft)}
+.check{display:flex;align-items:flex-start;gap:9px;margin-top:10px;padding:9px 12px;border:1.5px solid var(--line-strong);border-radius:12px;background:#fff;cursor:pointer;font-weight:700;font-size:14.5px;line-height:1.3}
+.check input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:var(--green-dark);cursor:pointer}
+.check span{display:flex;flex-direction:column}
+.check small{font-size:12px;font-weight:500;color:var(--ink-soft);margin-top:2px}
+.check:has(input:checked){background:var(--tint);border-color:var(--green-dark)}
+.check:has(input:focus-visible){outline:3px solid rgba(60,115,48,.45);outline-offset:2px}
 .alert{margin-top:16px;background:var(--danger-bg);border:1px solid var(--danger-line);color:var(--danger);border-radius:12px;padding:12px 14px;font-size:14px}
 .alert strong{display:block}
 .alert ul{margin:6px 0 0;padding-left:18px}
@@ -138,8 +150,23 @@ kbd{font-family:inherit;font-size:11.5px;border:1px solid var(--line-strong);bor
 .card{position:relative;display:flex;flex-direction:column;background:#fff;border:.35mm solid #c9d8b8;border-radius:3mm;min-width:0}
 .card-label{display:flex;align-items:center;gap:3mm;white-space:nowrap;overflow:hidden;flex:none}
 .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:9.5mm;height:9.5mm;border-radius:50%;border:.45mm solid #4d7d3e;background:#e3f0c9;font-weight:900;font-size:5mm;color:#18230f}
-.word{font-size:8.5mm;font-weight:900;letter-spacing:.8mm;color:#111;line-height:1}
-.hint{margin-left:auto;flex:none;font-size:3.4mm;font-weight:700;color:#2f4a26;background:#f1f7e4;border:.3mm solid #c4d9a6;border-radius:10mm;padding:.8mm 2.4mm}
+.word{flex:none;font-size:8.5mm;font-weight:900;letter-spacing:.8mm;color:#111;line-height:1}
+.card.small .word{font-size:7.2mm;letter-spacing:.5mm}
+/* 칸이 좁으면 안내(한 줄에 ‘나’ 2번)가 두 줄로 내려간다 */
+.hint{margin-left:auto;flex:0 1 auto;min-width:0;white-space:normal;text-align:center;line-height:1.25;font-size:3.4mm;font-weight:700;color:#2f4a26;background:#f1f7e4;border:.3mm solid #c4d9a6;border-radius:3mm;padding:.8mm 2.4mm}
+.hint b{font-weight:700;white-space:nowrap}
+/* [한 장에]·[두 장에]에서 3~4열로 작아진 카드: 단어 밑에 안내 */
+.label-text{display:flex;flex-direction:column;justify-content:center;gap:.5mm;min-width:0;overflow:hidden}
+.card.tier-m .card-label,.card.tier-s .card-label{gap:2mm}
+.card.tier-m .num{width:7mm;height:7mm;font-size:3.8mm;border-width:.4mm}
+.card.tier-m .word{font-size:6mm;letter-spacing:.4mm}
+.card.tier-s .card-label{gap:1.5mm}
+.card.tier-s .num{width:5.8mm;height:5.8mm;font-size:3.2mm;border-width:.35mm}
+.card.tier-s .word{font-size:4.6mm;letter-spacing:.2mm}
+.card.tier-m .hint,.card.tier-s .hint{margin:0;padding:0;border:0;background:none;border-radius:0;text-align:left;white-space:nowrap;line-height:1.2;color:#2f5a24}
+.card.tier-m .hint{font-size:2.8mm}
+.card.tier-s .hint{font-size:2.5mm}
+.card.uniform .grid-wrap{flex:1 1 auto;align-items:center}
 .sheet-answer .card{border-radius:2mm}
 .sheet-answer .card-label{gap:1.8mm}
 .sheet-answer .num{width:5.6mm;height:5.6mm;font-size:3.2mm;border-width:.3mm}
@@ -155,6 +182,10 @@ kbd{font-family:inherit;font-size:11.5px;border:1px solid var(--line-strong);bor
 .sheet-answer .grid .c.r{border-right:0}
 .sheet-answer .grid .c.b{border-bottom:0}
 .sheet-answer .grid .c.ans{background:#e9f3dc;color:#2f7a2b;font-weight:500}
+/* 보이는 글자 칸 색칠: 처음부터 적힌 칸은 연두, 학생이 적을 칸만 흰 칸 */
+.grid.shade .c.given{background:#dfecc9}
+.sheet-answer .grid.shade .c.ans{background:#fff}
+.sw.shade{background:#dfecc9}
 
 .reroll{position:absolute;top:0;right:4mm;transform:translateY(-50%);opacity:0;transition:opacity .15s;font-size:13px;font-weight:700;line-height:1.2;padding:6px 11px;border-radius:999px;background:#fff;border:1.5px solid var(--green);color:var(--green-deep);cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.14)}
 .card:hover .reroll,.reroll:focus-visible{opacity:1}
@@ -221,6 +252,18 @@ kbd{font-family:inherit;font-size:11.5px;border:1px solid var(--line-strong);bor
       </div>
     </section>
 
+    <section class="step">
+      <div class="step-head"><span class="step-no">3</span><label for="pagesWant">활동지 모양</label></div>
+      <p class="help">몇 장에 담을지 숫자로 적으면 거기에 맞게 줄여요. <b>1</b>을 적으면 모두 한 장이에요. 비워 두면 크게 만들어요.</p>
+      <div class="pages-want">
+        <input type="number" id="pagesWant" min="1" max="99" step="1" inputmode="numeric" placeholder="크게" aria-describedby="pagesResult">
+        <span>장에 담기</span>
+        <span class="pages-result" id="pagesResult" aria-live="polite"></span>
+      </div>
+      <label class="check"><input type="checkbox" id="shade" checked><span>보이는 글자 칸 색칠하기<small>학생이 적을 칸만 흰 칸으로 남아요</small></span></label>
+      <p class="help help-after">바로 바뀌어요. 문제는 그대로예요.</p>
+    </section>
+
     <div class="alert" id="alert" role="alert" hidden></div>
     <button type="button" class="btn btn-primary btn-big" id="generate">문제 만들기</button>
     <p class="note">모든 문제는 빈칸을 정한 뒤 <b>답이 하나뿐인지</b> 검사해서 만들어요. 짐작하지 않고 규칙만으로 풀 수 있어요. 입력창에서 <kbd>Ctrl</kbd>+<kbd>Enter</kbd>를 눌러도 만들어져요.</p>
@@ -241,6 +284,7 @@ kbd{font-family:inherit;font-size:11.5px;border:1px solid var(--line-strong);bor
       </div>
       <div class="bar-notes">
         <p class="stale" id="stale" hidden>단어나 난이도가 바뀌었어요. [문제 만들기]를 다시 눌러야 활동지에 반영돼요.</p>
+        <p class="stale" id="fitNote" hidden></p>
         <p class="tip" id="tip"></p>
       </div>
     </div>
@@ -520,7 +564,61 @@ const LAYOUTS = {
   }
 };
 
+/* [한 장에]·[두 장에]: 모든 문제를 정한 장 수 안에 담는 가장 큰 크기를 찾는다.
+   한 줄에 c개(1~4), 한 장에 r줄. 칸은 '크게'보다 커지지 않고,
+   가장 작은 칸이 MIN_CELL보다 작아지면 쓸 수 없으니 장 수를 하나씩 늘린다. */
+const MIN_CELL = 8;
+const CELL_CAP = { 2: 25, 3: 26, 4: 23, 5: 26, 6: 26 };
+const TIERS = {
+  l: { colGap: 6, rowGap: 6, pad: 3.5, labelH: 12, labelGap: 2.5, gridExtra: 2 },
+  m: { colGap: 5, rowGap: 5, pad: 3, labelH: 10, labelGap: 2, gridExtra: 2 },
+  s: { colGap: 4, rowGap: 4, pad: 2.5, labelH: 8.5, labelGap: 1.5, gridExtra: 2 }
+};
+function planLayout(puzzles, want) {
+  const ns = puzzles.map(p => p.n);
+  const N = ns.length;
+  const rank = { 2: 0, 3: 1, 1: 2, 4: 3 }; // 점수가 같으면 2열 모양을 먼저
+  const eps = 1e-9;
+  for (let target = want; target <= Math.max(want, N); target++) {
+    let best = null;
+    for (const c of [1, 2, 3, 4]) {
+      const tier = c <= 2 ? 'l' : c === 3 ? 'm' : 's';
+      const T = TIERS[tier];
+      const W = (184 - (c - 1) * T.colGap) / c;
+      const sw = W - 2 * T.pad - 0.7 - 1.6;               // 카드 테두리·표 테두리 빼고 칸들이 쓸 폭
+      const extra = 2 * T.pad + T.labelH + T.labelGap + T.gridExtra;
+      for (let r = 1; r <= 10; r++) {
+        if (c * r * target < N) continue;
+        const sh = (238 - (r - 1) * T.rowGap) / r - extra;
+        const S = Math.min(sw, sh);
+        const cellOf = (n) => Math.min(CELL_CAP[n], Math.floor(S / n * 10) / 10);
+        const score = Math.min(...ns.map(cellOf));
+        if (score < MIN_CELL) break;                        // 줄을 더 늘리면 더 작아질 뿐
+        const used = Math.ceil(N / (c * r));
+        if (!best || score > best.score + eps ||
+            (Math.abs(score - best.score) <= eps && (used < best.used || (used === best.used && rank[c] < rank[best.c])))) {
+          best = { c, r, tier, T, score, used, cellOf };
+        }
+      }
+    }
+    if (!best) continue;
+    const cells = {};
+    [2, 3, 4, 5, 6].forEach(n => { cells[n] = best.cellOf(n); });
+    const T = best.T;
+    const maxGrid = Math.max(...ns.map(n => n * cells[n]));
+    const L = {
+      cols: best.c, colGap: T.colGap, rowGap: T.rowGap, headH: 36, bodyH: 238,
+      pad: T.pad, labelH: T.labelH, labelGap: T.labelGap, gridExtra: T.gridExtra, tier: best.tier,
+      cardH: Math.round((2 * T.pad + T.labelH + T.labelGap + T.gridExtra + maxGrid) * 100) / 100,
+      size(n) { return { span: 1, cell: cells[n] }; }
+    };
+    return { L, want, pages: paginate(puzzles, L).length, minCell: best.score };
+  }
+  return null;
+}
+
 function cardHeight(n, L) {
+  if (L.cardH) return L.cardH;   // [한 장에]·[두 장에]는 카드 높이를 모두 같게
   const s = L.size(n);
   return Math.round((L.pad * 2 + L.labelH + L.labelGap + n * s.cell + L.gridExtra) * 100) / 100;
 }
@@ -565,10 +663,10 @@ const els = {
   input: $('words'), summary: $('summary'), alert: $('alert'), generate: $('generate'),
   preview: $('preview'), bar: $('previewBar'), empty: $('empty'),
   student: $('studentPages'), answer: $('answerPages'),
-  info: $('info'), stale: $('stale'), tip: $('tip'),
+  info: $('info'), stale: $('stale'), tip: $('tip'), fitNote: $('fitNote'),
   printStudent: $('printStudent'), printAnswer: $('printAnswer')
 };
-const state = { puzzles: [], genKey: null, view: 'student', showErrors: false };
+const state = { puzzles: [], genKey: null, view: 'student', showErrors: false, want: null, plan: null, shade: true };
 let printing = null;
 
 function h(tag, cls, text) {
@@ -588,6 +686,15 @@ function currentLevel() {
 function setLevel(v) {
   const r = document.querySelector('input[name="level"][value="' + v + '"]');
   if (r) r.checked = true;
+}
+/* 몇 장에 담을지: 빈칸이면 null(크게) */
+function readWant(v) {
+  const n = parseInt(String(v == null ? '' : v).replace(/[^0-9]/g, ''), 10);
+  return n >= 1 ? Math.min(n, 99) : null;
+}
+function setShade(on) {
+  state.shade = !!on;
+  $('shade').checked = state.shade;
 }
 function keyOf(words, level) { return level + '|' + words.join('\u0001'); }
 
@@ -688,8 +795,9 @@ function answerHead() {
   const title = h('div', 'sheet-title');
   title.append(h('span', 'hl', '한글 단어 스도쿠'), h('span', 'ans-tag', '정답'));
   const legend = h('div', 'legend');
-  const a = h('span'); a.append(h('i', 'sw', '가'), '처음부터 보이는 글자');
+  const a = h('span'); a.append(h('i', state.shade ? 'sw shade' : 'sw', '가'), '처음부터 보이는 글자');
   const b = h('span'); b.append(h('i', 'sw fill', '가'), '학생이 채울 글자');
+  if (state.shade) b.firstChild.style.background = '#fff';
   legend.append(a, b);
   top.append(title, legend);
   head.append(top, h('p', 'ans-sub', '선생님용 정답지예요. 번호는 학생 활동지와 같아요.'));
@@ -697,7 +805,7 @@ function answerHead() {
 }
 
 function buildGrid(p, cell, kind) {
-  const g = h('div', 'grid');
+  const g = h('div', state.shade ? 'grid shade' : 'grid');
   g.style.setProperty('--cell', cell + 'mm');
   g.style.gridTemplateColumns = 'repeat(' + p.n + ', ' + cell + 'mm)';
   for (let i = 0; i < p.n * p.n; i++) {
@@ -706,6 +814,7 @@ function buildGrid(p, cell, kind) {
     if (c === p.n - 1) cls += ' r';
     if (r === p.n - 1) cls += ' b';
     const given = p.given[i] >= 0;
+    if (given) cls += ' given';
     let text = '';
     if (kind === 'answer') { text = p.letters[p.solution[i]]; if (!given) cls += ' ans'; }
     else if (given) text = p.letters[p.given[i]];
@@ -720,12 +829,32 @@ function renderCard(p, index, kind, L) {
   card.style.gridColumn = 'span ' + s.span;
   card.style.height = cardHeight(p.n, L) + 'mm';
   card.style.padding = L.pad + 'mm';
+  const tier = L.tier || 'l';
+  card.classList.add('tier-' + tier);
+  if (L.cardH) card.classList.add('uniform');
+  if (kind === 'student' && tier === 'l' && s.span === 1 && p.n >= 5) card.classList.add('small');
   const label = h('div', 'card-label');
   label.style.height = L.labelH + 'mm';
-  label.append(h('span', 'num', String(index + 1)), h('span', 'word', p.word));
-  if (kind === 'student') {
-    const reps = p.letters.map((ch, i) => p.need[i] > 1 ? '‘' + ch + '’ ' + p.need[i] + '번' : null).filter(Boolean);
-    if (reps.length) label.appendChild(h('span', 'hint', '한 줄에 ' + reps.join(', ')));
+  const reps = kind === 'student'
+    ? p.letters.map((ch, i) => ({ ch, k: p.need[i] })).filter(r => r.k > 1) : [];
+  if (tier === 'l') {
+    label.append(h('span', 'num', String(index + 1)), h('span', 'word', p.word));
+    if (reps.length) {
+      const hint = h('span', 'hint', '한 줄에 ');
+      reps.forEach((r, i) => { if (i) hint.append(', '); hint.appendChild(h('b', null, '‘' + r.ch + '’ ' + r.k + '번')); });
+      label.appendChild(hint);
+    }
+  } else {
+    // 작은 카드: 단어 밑에 짧은 안내 (‘나’ 2번씩)
+    const text = h('div', 'label-text');
+    text.appendChild(h('span', 'word', p.word));
+    if (reps.length) {
+      const same = reps.every(r => r.k === reps[0].k);
+      text.appendChild(h('span', 'hint', same
+        ? '한 줄에 ' + reps.map(r => '‘' + r.ch + '’').join(' ') + ' ' + reps[0].k + '번씩'
+        : reps.map(r => '‘' + r.ch + '’ ' + r.k + '번').join(', ')));
+    }
+    label.append(h('span', 'num', String(index + 1)), text);
   }
   const wrap = h('div', 'grid-wrap');
   wrap.style.marginTop = L.labelGap + 'mm';
@@ -747,7 +876,12 @@ function makerMark() {
 }
 
 function renderSheets(container, puzzles, kind) {
-  const L = LAYOUTS[kind];
+  let L = LAYOUTS[kind];
+  if (kind === 'student') {
+    // 적은 장 수가 '크게'로 만든 장 수보다 적을 때만 줄인다
+    state.plan = state.want && state.want < paginate(puzzles, L).length ? planLayout(puzzles, state.want) : null;
+    if (state.plan) L = state.plan.L;
+  }
   const pages = paginate(puzzles, L);
   const frag = document.createDocumentFragment();
   pages.forEach((page, pi) => {
@@ -786,6 +920,12 @@ function renderAll() {
   const sp = renderSheets(els.student, state.puzzles, 'student');
   const ap = renderSheets(els.answer, state.puzzles, 'answer');
   els.info.textContent = '문제 ' + state.puzzles.length + '개 · 활동지 ' + sp + '장 · 정답 ' + ap + '장';
+  const plan = state.plan;
+  els.fitNote.hidden = !(plan && plan.pages > plan.want);
+  if (!els.fitNote.hidden) {
+    els.fitNote.textContent = '문제가 많아서 ' + plan.want + '장에 다 넣으면 칸이 너무 작아져 글씨를 쓰기 어려워요. 쓸 수 있는 크기(칸 ' + MIN_CELL + 'mm 이상)까지만 줄여서 ' + plan.pages + '장이 됐어요.';
+  }
+  $('pagesResult').textContent = !state.want ? '' : plan ? '→ 지금 ' + sp + '장' : '→ 줄이지 않아도 ' + sp + '장';
   setView(state.view);
   updateStale();
   fitPreview();
@@ -846,7 +986,8 @@ window.addEventListener('afterprint', () => {
 function save() {
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify({
-      text: els.input.value, level: currentLevel(), puzzles: state.puzzles, genKey: state.genKey
+      text: els.input.value, level: currentLevel(), puzzles: state.puzzles, genKey: state.genKey,
+      want: state.want, shade: state.shade
     }));
   } catch (e) { /* 저장이 막힌 환경에서도 그대로 작동 */ }
 }
@@ -863,6 +1004,9 @@ function load() {
   if (!d) return;
   if (typeof d.text === 'string') els.input.value = d.text;
   if (d.level && LEVELS[d.level]) setLevel(d.level);
+  state.want = readWant(d.want);
+  $('pagesWant').value = state.want ? String(state.want) : '';
+  if (typeof d.shade === 'boolean') setShade(d.shade);
   if (Array.isArray(d.puzzles) && d.puzzles.length && d.puzzles.every(validPuzzle)) {
     state.puzzles = d.puzzles;
     state.genKey = typeof d.genKey === 'string' ? d.genKey : null;
@@ -881,6 +1025,16 @@ els.input.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); onGenerate(); }
 });
 document.querySelectorAll('input[name="level"]').forEach(r => r.addEventListener('change', () => { updateStale(); save(); }));
+// 크기는 문제를 다시 만들지 않고 배치만 바로 바꾼다
+$('pagesWant').addEventListener('input', (e) => {
+  const w = readWant(e.target.value);
+  if (w === state.want) return;
+  state.want = w;
+  renderAll();
+  save();
+});
+$('pagesWant').addEventListener('change', (e) => { e.target.value = state.want ? String(state.want) : ''; });
+$('shade').addEventListener('change', (e) => { setShade(e.target.checked); renderAll(); save(); });
 els.generate.addEventListener('click', onGenerate);
 document.querySelectorAll('.chip[data-example]').forEach(b => b.addEventListener('click', () => {
   const cur = els.input.value.trim();
